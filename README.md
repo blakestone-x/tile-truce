@@ -7,7 +7,21 @@ Tile Truce picks one of your approved phrases for each board. All boards are
 on display at the same time, and they share one box of interchangeable
 physical tiles. The result doubles as a pull list for whoever is setting up.
 
-## Try the book fair
+## Try it in your browser
+
+Download [`demo.html`](demo.html) and open it in a modern browser, even
+offline. The book-fair demo starts with five Es. Try four to see the
+shortage or six to give all three boards their first choice. It does not
+upload anything or accept your own inventory. Use the CLI below for that.
+
+The three demo outcomes come from the same Python solver as the CLI.
+To regenerate the standalone HTML from the checked-in example:
+
+```sh
+python3 build_demo.py > demo.html
+```
+
+## Try the book fair in the CLI
 
 From the project folder, with Python 3.10+ and no dependencies:
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Truce — The Book Fair</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#293149;--muted:#555d6c;--paper:#f7f2e8;--line:#d9cebf;--violet:#392450;--cream:#fffdf7}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 2rem,960px);margin:2.25rem auto}
+h1,h2,h3,p{margin:0}
+.hero{background:var(--violet);color:var(--cream);border-radius:24px;padding:clamp(1.35rem,5vw,3rem)}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero .eyebrow{color:#ffd487}
+h1{font:700 clamp(2.5rem,7vw,5rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:.62rem 0}
+.hero p:last-child{max-width:52ch;color:#f8edff}
+fieldset{border:0;padding:0;margin:2rem 0 0;min-width:0}
+legend{font-weight:800;font-size:1.12rem;margin-bottom:.4rem}
+.hint{color:var(--muted);margin-bottom:.85rem}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.choices label{position:relative;min-width:0}
+.choices input{position:absolute;opacity:0}
+.choices span{display:grid;place-content:center;min-height:48px;text-align:center;border:1px solid #8b7e79;border-radius:10px;
+ background:var(--cream);font-weight:750;padding:.28rem;cursor:pointer}
+.choices input:focus-visible + span{outline:3px solid #7754b8;outline-offset:3px}
+.choices input:checked + span{background:var(--violet);color:white;border-color:var(--violet)}
+.result{display:none;margin-top:1.1rem}
+main:has(#more:checked) #result-more,main:has(#usual:checked) #result-usual,main:has(#less:checked) #result-less{display:block}
+.summary{padding:1.1rem 1.2rem;border-radius:14px;background:#dfeee8;border:1px solid #85a698}
+.short .summary{background:#fff0ce;border-color:#bc8b34}
+.summary h2{font-size:clamp(1.25rem,3.5vw,1.65rem);line-height:1.15;margin:.35rem 0}
+.rack{display:flex;align-items:center;flex-wrap:wrap;gap:.33rem;margin-top:.8rem}
+.tile{display:inline-grid;place-items:center;width:1.85rem;height:1.85rem;color:var(--violet);border:1px solid #ba9b77;border-radius:4px;
+ background:#fff8dd;box-shadow:0 2px #ba9b77;font-weight:800;font-family:ui-monospace,monospace}
+.tile.missing{background:transparent;box-shadow:none;border:1px dashed #875820}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin-top:1rem}
+.card{border:1px solid var(--line);border-radius:13px;background:var(--cream);padding:.85rem 1rem;min-width:0}
+.card h3{font:750 .8rem/1.3 system-ui,sans-serif;letter-spacing:.075em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+.card .phrase{font-size:1.12rem;font-weight:850;margin:.23rem 0;overflow-wrap:anywhere}
+.card .choice{font-size:.84rem;margin:.22rem 0 .45rem}
+.card .pick{border-top:1px solid var(--line);padding-top:.45rem;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+footer{color:var(--muted);padding-top:1.15rem;font-size:.86rem}
+footer a{color:var(--violet)}
+@media(max-width:520px){main{margin:1rem auto}.hero{border-radius:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="eyebrow">Tile Truce / Book fair demo</p>
+  <h1>One kit. Three signs.</h1>
+  <p>Three boards share one set of letter tiles. Each favorite phrase fits alone, but all three together need six Es. See what happens when the kit is short.</p>
+</header>
+<fieldset>
+  <legend>How many Es are in the kit?</legend>
+  <p class="hint">Only the number of Es changes. All other tiles and approved phrases stay the same.</p>
+  <div class="choices">
+    <label><input type="radio" name="stock" id="more" value="more" aria-describedby="heading-more"><span>6 Es</span></label>
+    <label><input type="radio" name="stock" id="usual" value="usual" aria-describedby="heading-usual" checked><span>5 Es</span></label>
+    <label><input type="radio" name="stock" id="less" value="less" aria-describedby="heading-less"><span>4 Es</span></label>
+  </div>
+</fieldset>
+<section class="result" id="result-more" aria-labelledby="heading-more"><div class="summary"><p class="eyebrow">Shared kit / 6 Es in stock</p><h2 id="heading-more">Ready · 3 of 3 first choices</h2><p>Every board gets its favorite phrase.</p><div class="rack" aria-hidden="true"><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span></div></div><div class="cards"><article class="card"><h3>entrance</h3><p class="phrase">BOOK SALE</p><p class="choice">First choice</p><p class="pick">Pull: A×1  B×1  E×1  K×1  L×1  O×2  S×1</p></article><article class="card"><h3>seed table</h3><p class="phrase">SEED SWAP</p><p class="choice">First choice</p><p class="pick">Pull: A×1  D×1  E×2  P×1  S×2  W×1</p></article><article class="card"><h3>reading table</h3><p class="phrase">READ HERE</p><p class="choice">First choice</p><p class="pick">Pull: A×1  D×1  E×3  H×1  R×2</p></article></div></section>
+<section class="result" id="result-usual" aria-labelledby="heading-usual"><div class="summary"><p class="eyebrow">Shared kit / 5 Es in stock</p><h2 id="heading-usual">Ready · 2 of 3 first choices</h2><p>Use the approved alternate shown below to stay within the kit.</p><div class="rack" aria-hidden="true"><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span></div></div><div class="cards"><article class="card"><h3>entrance</h3><p class="phrase">BOOKS</p><p class="choice">Choice 2 · instead of BOOK SALE</p><p class="pick">Pull: B×1  K×1  O×2  S×1</p></article><article class="card"><h3>seed table</h3><p class="phrase">SEED SWAP</p><p class="choice">First choice</p><p class="pick">Pull: A×1  D×1  E×2  P×1  S×2  W×1</p></article><article class="card"><h3>reading table</h3><p class="phrase">READ HERE</p><p class="choice">First choice</p><p class="pick">Pull: A×1  D×1  E×3  H×1  R×2</p></article></div></section>
+<section class="result short" id="result-less" aria-labelledby="heading-less"><div class="summary"><p class="eyebrow">Shared kit / 4 Es in stock, 1 more needed</p><h2 id="heading-less">Short · 1 additional tile</h2><p>Closest approved set; not buildable without E×1.</p><div class="rack" aria-hidden="true"><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile">E</span><span class="tile missing">E</span></div></div><div class="cards"><article class="card"><h3>entrance</h3><p class="phrase">BOOKS</p><p class="choice">Choice 2 · instead of BOOK SALE</p><p class="pick">Needs: B×1  K×1  O×2  S×1</p></article><article class="card"><h3>seed table</h3><p class="phrase">SEED SWAP</p><p class="choice">First choice</p><p class="pick">Needs: A×1  D×1  E×2  P×1  S×2  W×1</p></article><article class="card"><h3>reading table</h3><p class="phrase">READ HERE</p><p class="choice">First choice</p><p class="pick">Needs: A×1  D×1  E×3  H×1  R×2</p></article></div></section>
+<footer>
+  <p>Fictional example. These alternatives were approved in advance. Tile Truce counts tiles; it can’t check board size or whether kits are interchangeable.</p>
+</footer>
+</main>
+</body>
+</html>
